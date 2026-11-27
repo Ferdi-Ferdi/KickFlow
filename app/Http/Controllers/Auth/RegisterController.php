@@ -50,6 +50,14 @@ class RegisterController extends Controller
 
         Auth::login($user);
 
+        $bookingDraft = $request->session()->pull('booking.draft');
+
+        if ($bookingDraft) {
+            return redirect()->route('bookings.create')
+                ->withInput($bookingDraft)
+                ->with('success', 'Akun berhasil dibuat. Lanjutkan konfirmasi pesanan Anda.');
+        }
+
         return redirect()->route('home')->with('success', 'Akun berhasil dibuat! Selamat datang di KickFlow.');
     }
 }

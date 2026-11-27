@@ -41,6 +41,12 @@ class LoginController extends Controller
                 return redirect()->route('dashboard');
             }
 
+            $bookingDraft = $request->session()->pull('booking.draft');
+
+            if ($bookingDraft) {
+                return redirect()->route('bookings.create')->withInput($bookingDraft);
+            }
+
             return redirect()->route('home');
         }
 

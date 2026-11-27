@@ -335,13 +335,12 @@ KickFlow/
 4. Setelah login, Anda akan melihat halaman utama customer
 
 **Cara Booking Lapangan:**
-1. Pilih menu **"Lapangan"** untuk melihat daftar lapangan yang tersedia
-2. Klik lapangan yang ingin dipesan untuk melihat detailnya
-3. Pilih **tanggal** dan **jam** yang diinginkan
-4. Klik **"Pesan Sekarang"** dan konfirmasi pemesanan
-5. Tambahkan jumlah rompi, air minum, atau item lain bila tersedia. Harga item otomatis masuk ke total booking.
-6. Pilih QRIS untuk menampilkan QR pembayaran; booking otomatis terkonfirmasi setelah pembayaran sukses di Midtrans. Atau pilih Bayar di Tempat untuk membayar ke kasir.
-7. Untuk Bayar di Tempat, tunggu konfirmasi dari admin/kasir
+1. Pengunjung dapat melihat katalog, detail lapangan, jadwal, harga, dan simulasi booking tanpa akun.
+2. Pilih menu **"Lapangan"**, lalu pilih lapangan, **tanggal**, jam, durasi, serta item tambahan bila tersedia.
+3. Saat klik **"Konfirmasi Pemesanan Lapangan"**, pengunjung tanpa akun diminta masuk atau membuat akun.
+4. Pilihan booking tetap tersimpan setelah login atau daftar, sehingga formulir tidak perlu diisi ulang.
+5. Pilih QRIS untuk menampilkan QR pembayaran; booking otomatis terkonfirmasi setelah pembayaran sukses di Midtrans. Atau pilih Bayar di Tempat untuk membayar ke kasir.
+6. Untuk Bayar di Tempat, tunggu konfirmasi dari admin/kasir.
 
 ---
 
@@ -397,6 +396,7 @@ KickFlow/
 | 2026-11-20 / v0.9.12 | [Lead-Agent] | Cetak Struk | Mode cetak browser kini memakai layout khusus satu struk: header, navigasi, chatbot, tombol, dan sisa halaman tidak lagi ikut memakan halaman cetak. Flex layout layar dinonaktifkan saat print agar tidak menambah lembar kosong setelah struk. Berlaku dari kasir dan halaman customer. | `resources/css/app.css`, `resources/views/admin/cashier/show.blade.php`, `resources/views/bookings/show.blade.php`, `tests/Feature/*`, `README.md` |
 | 2026-11-20 / v0.9.13 | [Lead-Agent] | Hapus Item Tambahan | Admin dapat menghapus item tambahan yang belum dipakai booking. Item dengan riwayat booking ditahan agar rincian dan harga pada struk lama tetap utuh; gunakan status nonaktif untuk menghentikan penjualan item tersebut. | `app/Http/Controllers/Admin/AddonController.php`, `routes/web.php`, `resources/views/admin/addons/index.blade.php`, `tests/Feature/AdminAddonManagementTest.php`, `README.md` |
 | 2026-11-20 / v0.9.14 | [Lead-Agent] | Antrean Status Kasir | Halaman kasir kini memiliki antrean status terpisah dengan jumlah pesanan untuk Pending, Confirmed, Selesai, dan Cancelled. Setiap antrean mempertahankan pencarian, tanggal, dan filter pembayaran yang sudah dipilih. | `app/Http/Controllers/Admin/CashierController.php`, `resources/views/admin/cashier/index.blade.php`, `tests/Feature/AdminCashierTest.php`, `README.md` |
+| 2026-11-27 / v0.9.15 | [Lead-Agent] | Eksplorasi Booking Tanpa Akun | Pengunjung dapat membuka formulir booking dan menyusun pilihan lapangan, jadwal, durasi, add-on, serta metode pembayaran tanpa login. Akun baru diwajibkan saat konfirmasi; pilihan draft dipulihkan setelah login atau registrasi sehingga booking tetap dapat dilanjutkan. | `routes/web.php`, `app/Http/Controllers/BookingController.php`, `app/Http/Controllers/Auth/*`, `app/Http/Requests/StoreBookingRequest.php`, `tests/Feature/LoginRedirectTest.php`, `README.md` |
 
 ---
 

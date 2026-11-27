@@ -23,6 +23,8 @@ Route::get('/', function () {
 // Fields
 Route::get('/fields', [FieldController::class, 'index'])->name('fields.index');
 Route::get('/fields/{field}', [FieldController::class, 'show'])->name('fields.show');
+Route::get('/bookings/create', [BookingController::class, 'create'])->name('bookings.create');
+Route::post('/bookings', [BookingController::class, 'store'])->name('bookings.store');
 
 // Auth routes (guest only)
 Route::middleware('guest')->group(function () {
@@ -43,8 +45,6 @@ Route::post('/payments/midtrans/notification', [PaymentCallbackController::class
 // Authenticated customer/admin routes
 Route::middleware('auth')->group(function () {
     Route::get('/bookings', [BookingController::class, 'index'])->name('bookings.index');
-    Route::get('/bookings/create', [BookingController::class, 'create'])->name('bookings.create');
-    Route::post('/bookings', [BookingController::class, 'store'])->name('bookings.store');
     Route::get('/bookings/{booking}', [BookingController::class, 'show'])->name('bookings.show');
     Route::get('/bookings/{booking}/qris-qr', [PaymentCallbackController::class, 'qrisQr'])->name('bookings.qris-qr');
     Route::patch('/bookings/{booking}/cancel', [BookingController::class, 'cancel'])->name('bookings.cancel');

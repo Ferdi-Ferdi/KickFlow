@@ -63,6 +63,21 @@ class BookingController extends Controller
      */
     public function store(StoreBookingRequest $request): RedirectResponse
     {
+        if (! auth()->check()) {
+            $request->session()->put('booking.draft', $request->only([
+                'field_id',
+                'booking_date',
+                'start_time',
+                'duration_hours',
+                'payment_method',
+                'notes',
+                'addons',
+            ]));
+
+            return redirect()->route('login')
+                ->with('success', 'Masuk atau buat akun untuk mengonfirmasi pesanan Anda. Pilihan booking sudah disimpan.');
+        }
+
         $validated = $request->validated();
 
         $field = Field::findOrFail($validated['field_id']);
