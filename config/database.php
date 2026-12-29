@@ -5,6 +5,7 @@ use Pdo\Mysql;
 
 $resolveMysqlSslCa = static function (?string $value): ?string {
     $value = is_string($value) ? trim($value) : '';
+    $value = trim($value, "\"'");
 
     if ($value === '') {
         return null;
@@ -14,7 +15,15 @@ $resolveMysqlSslCa = static function (?string $value): ?string {
         return $value;
     }
 
-    $pem = str_replace('\n', "\n", $value)."\n";
+    $normalized = str_replace(["\r\n", "\r", '\n'], "\n", $value);
+
+    if (preg_match('/-----BEGIN CERTIFICATE-----(.*?)-----END CERTIFICATE-----/s', $normalized, $matches)) {
+        $body = preg_replace('/\s+/', '', $matches[1]);
+        $pem = "-----BEGIN CERTIFICATE-----\n".chunk_split($body, 64, "\n")."-----END CERTIFICATE-----\n";
+    } else {
+        $pem = trim($normalized)."\n";
+    }
+
     // ponytail: fixed /tmp path assumes single CA per container; hash path if multiple MySQL connections use different inline CAs.
     $path = rtrim(sys_get_temp_dir(), DIRECTORY_SEPARATOR).DIRECTORY_SEPARATOR.'kickflow-mysql-ca.pem';
 
