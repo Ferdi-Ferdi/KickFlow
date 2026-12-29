@@ -3,6 +3,29 @@
 use Illuminate\Support\Str;
 use Pdo\Mysql;
 
+$resolveMysqlSslCa = static function (?string $value): ?string {
+    $value = is_string($value) ? trim($value) : '';
+
+    if ($value === '') {
+        return null;
+    }
+
+    if (! str_contains($value, 'BEGIN CERTIFICATE')) {
+        return $value;
+    }
+
+    $pem = str_replace('\n', "\n", $value)."\n";
+    // ponytail: fixed /tmp path assumes single CA per container; hash path if multiple MySQL connections use different inline CAs.
+    $path = rtrim(sys_get_temp_dir(), DIRECTORY_SEPARATOR).DIRECTORY_SEPARATOR.'kickflow-mysql-ca.pem';
+
+    if (! is_file($path) || file_get_contents($path) !== $pem) {
+        file_put_contents($path, $pem, LOCK_EX);
+        @chmod($path, 0600);
+    }
+
+    return $path;
+};
+
 return [
 
     /*
@@ -60,7 +83,7 @@ return [
             'strict' => true,
             'engine' => null,
             'options' => extension_loaded('pdo_mysql') ? array_filter([
-                Mysql::ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
+                Mysql::ATTR_SSL_CA => $resolveMysqlSslCa(env('MYSQL_ATTR_SSL_CA')),
             ]) : [],
         ],
 
@@ -80,7 +103,7 @@ return [
             'strict' => true,
             'engine' => null,
             'options' => extension_loaded('pdo_mysql') ? array_filter([
-                Mysql::ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
+                Mysql::ATTR_SSL_CA => $resolveMysqlSslCa(env('MYSQL_ATTR_SSL_CA')),
             ]) : [],
         ],
 

@@ -254,6 +254,7 @@ git push origin master
    - `DB_DATABASE` : Nama database Anda
    - `DB_USERNAME` : Username database
    - `DB_PASSWORD` : Password database
+   - `MYSQL_ATTR_SSL_CA` : Path file sertifikat CA (untuk lokal) **atau** isi teks PEM sertifikat CA (`-----BEGIN CERTIFICATE-----...`) untuk Vercel serverless bila database mewajibkan TLS dengan CA self-signed seperti Raff Cloud
    - `GEMINI_API_KEY` : API Key Google Gemini AI Anda
    - `BLOB_READ_WRITE_TOKEN` : Token Read-Write dari Vercel Blob untuk upload foto lapangan persisten
    - `MIDTRANS_SERVER_KEY` : Server Key dari Midtrans Dashboard (rahasia; jangan commit)
@@ -397,6 +398,7 @@ KickFlow/
 | 2026-11-20 / v0.9.13 | [Lead-Agent] | Hapus Item Tambahan | Admin dapat menghapus item tambahan yang belum dipakai booking. Item dengan riwayat booking ditahan agar rincian dan harga pada struk lama tetap utuh; gunakan status nonaktif untuk menghentikan penjualan item tersebut. | `app/Http/Controllers/Admin/AddonController.php`, `routes/web.php`, `resources/views/admin/addons/index.blade.php`, `tests/Feature/AdminAddonManagementTest.php`, `README.md` |
 | 2026-11-20 / v0.9.14 | [Lead-Agent] | Antrean Status Kasir | Halaman kasir kini memiliki antrean status terpisah dengan jumlah pesanan untuk Pending, Confirmed, Selesai, dan Cancelled. Setiap antrean mempertahankan pencarian, tanggal, dan filter pembayaran yang sudah dipilih. | `app/Http/Controllers/Admin/CashierController.php`, `resources/views/admin/cashier/index.blade.php`, `tests/Feature/AdminCashierTest.php`, `README.md` |
 | 2026-11-27 / v0.9.15 | [Lead-Agent] | Eksplorasi Booking Tanpa Akun | Pengunjung dapat membuka formulir booking dan menyusun pilihan lapangan, jadwal, durasi, add-on, serta metode pembayaran tanpa login. Akun baru diwajibkan saat konfirmasi; pilihan draft dipulihkan setelah login atau registrasi sehingga booking tetap dapat dilanjutkan. | `routes/web.php`, `app/Http/Controllers/BookingController.php`, `app/Http/Controllers/Auth/*`, `app/Http/Requests/StoreBookingRequest.php`, `tests/Feature/LoginRedirectTest.php`, `README.md` |
+| 2026-12-29 / v0.9.16 | [Lead-Agent] | Dukungan Inline CA TLS MySQL | `MYSQL_ATTR_SSL_CA` kini menerima isi teks PEM sertifikat CA (bukan hanya path file) dengan menulis otomatis ke file temporary agar koneksi TLS ke database MySQL self-signed seperti Raff Cloud berjalan di Vercel tanpa commit file sertifikat ke repo. | `config/database.php`, `README.md` |
 
 ---
 
