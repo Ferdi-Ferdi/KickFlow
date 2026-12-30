@@ -13,6 +13,16 @@ class DashboardController extends Controller
      */
     public function index(): View
     {
+        $trendEnd = today()->toDateString();
+        $trendRows = Booking::query()
+            ->whereBetween('booking_date', [today()->startOfMonth()->subMonths(11), $trendEnd])
+            ->selectRaw("booking_date, COUNT(*) AS bookings, SUM(CASE WHEN status IN ('confirmed', 'completed') THEN total_price ELSE 0 END) AS revenue")
+            ->groupBy('booking_date')
+            ->get()
+            ->mapWithKeys(fn (Booking $row): array => [
+                $row->booking_date->toDateString() => ['b' => (int) $row->bookings, 'r' => (float) $row->revenue],
+            ]);
+
         $todayBookings = Booking::whereDate('booking_date', today())->count();
 
         $monthlyRevenue = Booking::whereMonth('booking_date', now()->month)
@@ -30,7 +40,7 @@ class DashboardController extends Controller
             ->get();
 
         return view('dashboard', compact(
-            'todayBookings',
+            'trendEnd', 'trendRows', 'todayBookings',
             'monthlyRevenue',
             'activeFields',
             'pendingBookings',

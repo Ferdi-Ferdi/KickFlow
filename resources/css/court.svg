@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 860 400">
+  <defs>
+    <linearGradient id="turf" x2=".3" y2="1">
+      <stop stop-color="#038880"/><stop offset=".5" stop-color="#02ab90"/><stop offset="1" stop-color="#006456"/>
+    </linearGradient>
+    <pattern id="stripe" width="114" height="50" patternUnits="userSpaceOnUse">
+      <path fill="#003838" opacity=".13" d="M0 0H57V50H0z"/>
+    </pattern>
+    <pattern id="mesh" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path d="M0 5V0H5" fill="none" stroke="#ceeef3" stroke-width="1.4"/>
+    </pattern>
+    <pattern id="seats" width="16" height="12" patternUnits="userSpaceOnUse">
+      <rect width="16" height="12" fill="#00434a"/><rect x="1" y="1" width="13" height="7" rx="2" fill="#047076"/><path d="M2 1h12" stroke="#6ed5cd"/>
+    </pattern>
+    <radialGradient id="light">
+      <stop stop-color="#fff"/><stop offset=".16" stop-color="#bcfff4" stop-opacity=".75"/><stop offset="1" stop-color="#42e3dc" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shade" x2=".9" y2="1">
+      <stop stop-color="#022e37" stop-opacity=".8"/><stop offset=".5" stop-color="#032a30" stop-opacity="0"/><stop offset="1" stop-color="#021c21" stop-opacity=".75"/>
+    </linearGradient>
+    <filter id="grass"><feTurbulence baseFrequency=".83" numOctaves="3" stitchTiles="stitch"/></filter>
+    <g id="half" stroke="#e6fff5" stroke-width="3" fill="none">
+      <path d="M30 83a90 90 0 0 1 90 90v54a90 90 0 0 1-90 90M30 41a11 11 0 0 0 11-11M30 359a11 11 0 0 1 11 11"/>
+      <circle cx="120" cy="200" r="2" fill="white"/><circle cx="200" cy="200" r="2" fill="white"/>
+    </g>
+    <g id="goal">
+      <path d="m-8 146 38 27v54l-38-27z" fill="#002832" opacity=".55"/>
+      <path d="M4 173h26v54H4Z" fill="url(#mesh)" stroke="#c2fdfa" stroke-width="2"/>
+      <path d="M30 173v54" stroke="#fff" stroke-width="4"/>
+      <path d="M30 177v8m0 7v8m0 7v8m0 7v4" stroke="#e86949" stroke-width="4"/>
+    </g>
+    <g id="flood">
+      <ellipse rx="135" ry="100" fill="url(#light)" opacity=".7"/>
+      <path d="M-36 0H36" stroke="#fff" stroke-width="9" stroke-dasharray="9 3"/>
+    </g>
+  </defs>
+  <rect x="-130" y="-220" width="1120" height="840" fill="#03353b"/>
+  <path d="M-100-140h1060V540H-100Z" fill="url(#seats)"/>
+  <path d="M-50-22h960v444H-50Z" fill="#002e35" stroke="#042630" stroke-width="18"/>
+  <rect x="-5" y="-5" width="870" height="410" rx="8" fill="url(#turf)" stroke="#8ce6d8" stroke-width="4"/>
+  <rect width="860" height="400" fill="url(#stripe)"/>
+  <path d="M-5-5h870L765 58H95Z" fill="#002833" opacity=".24"/>
+  <g fill="none" stroke="#e3fff5" stroke-width="3">
+    <path d="M30 30h800v340H30zM430 30V370"/>
+    <circle cx="430" cy="200" r="57"/>
+    <circle cx="430" cy="200" r="3" fill="#fff"/>
+  </g>
+  <use xlink:href="#half"/><use xlink:href="#half" transform="translate(860 0) scale(-1 1)"/>
+  <use xlink:href="#goal"/><use xlink:href="#goal" transform="rotate(180 430 200)"/>
+  <path d="M-110-135h1080V540H-110Z" fill="url(#shade)"/>
+  <rect width="860" height="400" opacity=".24" filter="url(#grass)" style="mix-blend-mode:overlay"/>
+  <use xlink:href="#flood" x="70" y="-12"/><use xlink:href="#flood" x="430" y="-12"/><use xlink:href="#flood" x="790" y="-12"/>
+  <use xlink:href="#flood" x="70" y="412"/><use xlink:href="#flood" x="430" y="412"/><use xlink:href="#flood" x="790" y="412"/>
+</svg>
